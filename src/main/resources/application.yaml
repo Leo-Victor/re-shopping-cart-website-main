@@ -1,0 +1,122 @@
+# spring:
+#   application:
+#     name: re-shopping-cart-web-app
+
+#   profiles:
+#     active: ${SPRING_PROFILES_ACTIVE:prod}
+
+#   datasource:
+#     url: ${DB_URL}
+#     username: ${DB_USERNAME}
+#     password: ${DB_PASSWORD}
+#     driver-class-name: com.mysql.cj.jdbc.Driver
+
+#   jpa:
+#     database-platform: org.hibernate.dialect.MySQLDialect
+#     properties:
+#       hibernate:
+#         dialect: org.hibernate.dialect.MySQLDialect
+#     hibernate:
+#       ddl-auto: none
+#     show-sql: false
+
+#   thymeleaf:
+#     cache: false
+
+# ---
+# spring:
+#   config:
+#     activate:
+#       on-profile: local
+
+# server:
+#   port: ${SERVER_PORT:8080}
+
+# spring:
+#   jpa:
+#     show-sql: true
+#   thymeleaf:
+#     cache: false
+
+# ---
+# spring:
+#   config:
+#     activate:
+#       on-profile: prod
+
+# server:
+#   port: ${SERVER_PORT:8080}
+
+# spring:
+#   jpa:
+#     show-sql: false
+#   thymeleaf:
+#     cache: true
+spring:
+  application:
+    name: re-shopping-cart-web-app
+
+  profiles:
+    # SỬA Ở ĐÂY: Đổi từ prod thành local để chạy trên máy tính cá nhân
+    active: local
+
+  # Các biến chung (có thể giữ nguyên hoặc xóa nếu đã khai báo dưới từng profile)
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update # Để tự tạo bảng nếu chưa có (lưu ý khi dùng thật)
+
+---
+# === CẤU HÌNH CHO PROFILE LOCAL (MÁY CỦA BẠN) ===
+spring:
+  config:
+    activate:
+      on-profile: local
+  
+  datasource:
+    # SỬA Ở ĐÂY: Điền tên database thật của bạn (ví dụ: shopping_cart)
+    url: jdbc:mysql://localhost:3306/shopping_cart_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+    # SỬA Ở ĐÂY: Điền tài khoản MySQL của bạn (thường là root)
+    username: root
+    # SỬA Ở ĐÂY: Điền mật khẩu MySQL của bạn
+    password: 123456
+
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+
+  thymeleaf:
+    cache: false
+
+server:
+  port: 8080
+
+---
+# === CẤU HÌNH CHO PROFILE PROD (SERVER THẬT) ===
+spring:
+  config:
+    activate:
+      on-profile: prod
+  
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: validate
+
+  thymeleaf:
+    cache: true
+
+server:
+  port: ${SERVER_PORT:8080}
